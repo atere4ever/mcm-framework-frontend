@@ -3,7 +3,7 @@ import Dashboard from './components/Dashboard';
 import DosePlanner from './components/DosePlanner';
 import CountryAssessment from './components/CountryAssessment';
 import LiveSimulation from './components/LiveSimulation';
-import ReliabilityCalculator from './components/ReliabilityCalculator';
+import Wastage from './components/Wastage';
 import { SIM_BASE, useApi } from './api';
 import './App.css';
 
@@ -12,7 +12,7 @@ const VIEWS = [
   ...(SIM_BASE ? [['live', '▶️ Run it live', LiveSimulation]] : []),
   ['dashboard', '📊 Overview', Dashboard],
   ['assessment', '🎯 Data behind the model', CountryAssessment],
-  ['calculator', '❄️ Cold chain by state', ReliabilityCalculator],
+  ['wastage', '📦 Wastage by state', Wastage],
 ];
 
 function App() {

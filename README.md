@@ -6,7 +6,7 @@ Current case study: COVID-19 vaccines in six Nigerian states. Ghana and Kenya ar
 
 **Research prototype, not for decisions.** Several inputs are still assumptions, and the app shows which.
 
-Screens: How many doses, and where? · Run it live · Overview · Data behind the model · Cold chain by state
+Screens: How many doses, and where? · Run it live · Overview · Data behind the model · Wastage by state
 
     npm install
     npm run dev

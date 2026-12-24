@@ -138,6 +138,7 @@ const DosePlanner = () => {
   return (
     <div className="planner">
       <h2>How many doses, and where?</h2>
+      {data.update && <p className="update" role="status"><strong>Being updated.</strong> {data.update}</p>}
       <HowMany scenarios={data.first_dose} />
       <Where tests={data.optimiser_tests} plans={data.plans} />
       <p className="on-dark">Saved results from the Covasim model, 60 matched runs per plan. The two parts come from

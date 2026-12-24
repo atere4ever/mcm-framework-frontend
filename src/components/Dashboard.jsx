@@ -5,19 +5,19 @@ import Status from './Status';
 const Dashboard = () => {
   const assess = useApi('/api/assess/NGA');
   const states = useApi('/api/states');
-  if (!assess.data?.data?.inputs || !states.data) {
-    return <Status error={assess.error || states.error || (assess.data && !assess.data.data?.inputs)} />;
+  if (!assess.data?.data?.inputs || !states.data?.states?.[0]?.wastage) {
+    return <Status error={assess.error || states.error || assess.data} />;
   }
   const s = assess.data.data.summary;
-  const scores = states.data.states
-    .map((x) => ({ state: x.state, score: Math.round(x.reliability_score * 100) }))
-    .sort((a, b) => b.score - a.score);
+  const wastage = states.data.states
+    .map((x) => ({ state: x.state, rate: Math.round(x.wastage.value * 100) }))
+    .sort((a, b) => a.rate - b.rate);
 
   return (
     <div className="dashboard">
       <h2>Overview</h2>
       <div className="stats-grid">
-        {[['States covered', scores.length, 'of 36, plus the FCT'],
+        {[['States covered', wastage.length, 'of 36, plus the FCT'],
           ['Published inputs', s.tier_1_count, `of ${s.total_inputs}`],
           ['Estimated inputs', s.tier_2_count, 'fitted or dated'],
           ['Placeholder inputs', s.tier_3_count, 'still to be sourced']].map(([title, value, label]) => (
@@ -31,15 +31,15 @@ const Dashboard = () => {
 
       <div className="charts-grid">
         <div className="chart-card">
-          <h4>Cold chain reliability score, out of 100</h4>
+          <h4>Vaccine wastage measured in 2019, % of doses</h4>
           <ResponsiveContainer width="100%" height={280}>
-            <BarChart data={scores} layout="vertical" margin={{ left: 8, right: 32 }}>
+            <BarChart data={wastage} layout="vertical" margin={{ left: 8, right: 32 }}>
               <CartesianGrid strokeDasharray="3 3" horizontal={false} />
-              <XAxis type="number" domain={[0, 100]} />
+              <XAxis type="number" domain={[0, 40]} />
               <YAxis type="category" dataKey="state" width={66} />
-              <Tooltip formatter={(v) => [v, 'Score']} />
-              <Bar dataKey="score" fill="#2E86AB" radius={[0, 4, 4, 0]} isAnimationActive={false}>
-                <LabelList dataKey="score" position="right" />
+              <Tooltip formatter={(v) => [`${v}%`, 'Wastage']} />
+              <Bar dataKey="rate" fill="#2E86AB" radius={[0, 4, 4, 0]} isAnimationActive={false}>
+                <LabelList dataKey="rate" position="right" />
               </Bar>
             </BarChart>
           </ResponsiveContainer>
