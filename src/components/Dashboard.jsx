@@ -19,8 +19,8 @@ const Dashboard = () => {
       <div className="stats-grid">
         {[['States covered', wastage.length, 'of 36, plus the FCT'],
           ['Published inputs', s.tier_1_count, `of ${s.total_inputs}`],
-          ['Estimated inputs', s.tier_2_count, 'fitted or dated'],
-          ['Placeholder inputs', s.tier_3_count, 'still to be sourced']].map(([title, value, label]) => (
+          ['Estimated inputs', s.tier_2_count, 'fitted, dated or stand-ins'],
+          ['Placeholder inputs', s.tier_3_count, s.tier_3_count ? 'still to be sourced' : 'all now have a source']].map(([title, value, label]) => (
             <div className="stat-card" key={title}>
               <h3>{title}</h3>
               <div className="stat-value">{value}</div>
@@ -47,11 +47,11 @@ const Dashboard = () => {
         <div className="framework-insights">
           <h4>What the case study shows so far</h4>
           <ul>
-            <li>With 1 million doses, <strong>one dose each averts 76% more deaths</strong> than two doses each
-              (95% interval 65% to 90%).</li>
-            <li>Optimising how doses are split between states showed <strong>no detectable gain</strong> over
+            <li>With 1 million doses, <strong>one dose each averts 59% more deaths</strong> than two doses each
+              (95% interval 55% to 62%), if a first dose gives 77% of the protection of two.</li>
+            <li>Optimising how doses are split between states showed <strong>no clear gain</strong> over
               sharing by population.</li>
-            <li>The optimiser’s best plan at 2 million doses <strong>did worse</strong> when it was simulated.</li>
+            <li>The optimiser’s best plan at 3 million doses <strong>did worse</strong> when it was simulated.</li>
             <li>These results test the method. They are not yet findings about Nigeria.</li>
           </ul>
         </div>

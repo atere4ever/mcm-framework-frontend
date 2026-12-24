@@ -68,12 +68,12 @@ const HowMany = ({ scenarios }) => {
   );
 };
 
-const LIMIT = 21;
+const LIMIT = 12;
 const at = (v) => `${((v + LIMIT) / (2 * LIMIT)) * 100}%`;
 const signed = (v) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v)}%`;
 
 const Where = ({ tests, plans }) => {
-  const [supply, setSupply] = useState(2000000);
+  const [supply, setSupply] = useState(3000000);
   const supplies = [...new Set(plans.map((p) => p.supply))];
   const shown = plans.filter((p) => p.supply === supply);
   const states = Object.keys(shown[0].doses_sent);
@@ -82,7 +82,7 @@ const Where = ({ tests, plans }) => {
     <section className="panel">
       <h3>2. Where should they go?</h3>
       <p className="lead">An optimiser chose which states get doses. <strong>The epidemic simulation found
-        no gain in any of these tests.</strong></p>
+        no clear gain in any of these tests.</strong></p>
       <div className="legend">
         <span><span className="dot predicted" /> Optimiser’s prediction</span>
         <span><span className="dot simulated" /> Simulation, with 95% interval</span>
@@ -127,7 +127,7 @@ const Where = ({ tests, plans }) => {
         </table>
       </div>
       <p className="note">Doses are rounded to the nearest thousand and include expected wastage. 5% is held in
-        reserve. {supply === 2000000 && '“State by state” gives over-65s two doses in Lagos and Rivers, and mostly one elsewhere.'}</p>
+        reserve. {supply === 3000000 && '“State by state” gives over-65s two doses in Kano and Kaduna, and mostly one elsewhere.'}</p>
     </section>
   );
 };

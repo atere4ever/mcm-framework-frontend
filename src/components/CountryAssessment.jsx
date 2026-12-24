@@ -4,16 +4,16 @@ import Status from './Status';
 
 const TIERS = {
   1: ['Published', 'A published figure'],
-  2: ['Estimated', 'Fitted, or published but dated'],
+  2: ['Estimated', 'Fitted, dated, or standing in for something not measured'],
   3: ['Placeholder', 'An assumption, still to be sourced'],
 };
 
 const Available = ({ inputs, summary }) => (
   <>
     <p className="lead">{summary.tier_1_count} of {summary.total_inputs} inputs are published figures.
-      {' '}{summary.tier_3_count} are still placeholders, so results are not ready for policy use.</p>
+      {' '}{summary.tier_2_count} are estimates or stand-ins, so results are not ready for policy use.</p>
     <div className="tier-breakdown">
-      {[1, 2, 3].map((t) => (
+      {[1, 2, 3].filter((t) => inputs.some((i) => i.tier === t)).map((t) => (
         <section key={t} className={`tier-item tier-${t}`}>
           <h3>{TIERS[t][0]} <small>{TIERS[t][1]}</small></h3>
           <ul>

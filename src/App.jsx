@@ -41,7 +41,7 @@ function App() {
       <main className="app-main"><View /></main>
 
       <footer className="app-footer">
-        <p><strong>Research prototype, not for decisions.</strong> Several inputs are still assumptions.</p>
+        <p><strong>Research prototype, not for decisions.</strong> Several inputs are estimates or stand-ins.</p>
         <p>Medical Countermeasure (MCM) Allocation Framework · Oluwashina Atere</p>
       </footer>
     </div>
