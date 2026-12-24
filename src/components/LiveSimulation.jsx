@@ -16,7 +16,7 @@ const Bar = ({ label, value, max, best }) => (
 
 const LiveSimulation = () => {
   const [awake, setAwake] = useState('waking');
-  const [settings, setSettings] = useState({ doses: 1000000, protection: 77, spread: 'fitted', runs: 10 });
+  const [settings, setSettings] = useState({ doses: 1000000, protection: 77, spread: 'fitted', runs: 5 });
   const [job, setJob] = useState(null);
   const [used, setUsed] = useState(null);
   const [error, setError] = useState('');
@@ -43,7 +43,7 @@ const LiveSimulation = () => {
 
   const run = async () => {
     setError(''); setUsed(settings); began.current = null;
-    setJob({ status: 'queued', done: 0, total: settings.runs * 3, ahead: 0, result: null });
+    setJob({ status: 'queued', done: 0, total: settings.runs * 2, ahead: 0, result: null });
     try {
       let { data } = await axios.post(`${SIM_BASE}/jobs`, settings, { timeout: 60000 });
       let misses = 0;
@@ -104,7 +104,7 @@ const LiveSimulation = () => {
             ))}
           </fieldset>
           <fieldset disabled={busy}>
-            <legend>Number of runs</legend>
+            <legend>Number of runs (more is slower and more reliable)</legend>
             {[5, 10, 20].map((n) => (
               <button key={n} type="button" aria-pressed={settings.runs === n}
                       className={settings.runs === n ? 'choice active' : 'choice'} onClick={() => set('runs')(n)}>{n}</button>
@@ -147,7 +147,7 @@ const LiveSimulation = () => {
         </section>
       )}
       <p className="on-dark">Live runs simulate 10,000 people, against 50,000 in the full study, so expect more variation.
-        Runs that share the same settings give the same answer. “Clear” here means at least 8 in 10 runs agree.</p>
+        Runs without vaccine are saved in advance. Repeating the same settings gives the same answer. “Clear” here means at least 8 in 10 runs agree.</p>
     </div>
   );
 };
