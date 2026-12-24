@@ -26,7 +26,8 @@ function App() {
       <header className="app-header">
         <h1>MCM Allocation Framework</h1>
         <p>Compare ways to allocate scarce medical countermeasures, tested in an epidemic simulation</p>
-        <p className="case-study">Current case study: COVID-19 vaccines in six Nigerian states</p>
+        <p className="case-study">Built for low- and middle-income countries. Case study: COVID-19 vaccines in Nigeria.
+          Planned next: Ghana and Kenya.</p>
         <div className="api-status">Server: <span className={status}>{status}</span></div>
       </header>
 

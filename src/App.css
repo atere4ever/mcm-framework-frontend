@@ -560,3 +560,4 @@ td.none { color: #a93226; font-weight: 600; }
 .note.error { color: #a93226; font-weight: 600; }
 .track.progress { margin: 0.6rem 0 1.5rem; }
 .track.progress > div { transition: width 0.4s; }
+.tier-item.planned { display: block; font-weight: 400; padding: 1rem 1.25rem; background: #e3f2fd; border-left: 4px solid #1976d2; color: #12395e; }

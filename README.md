@@ -2,7 +2,7 @@
 
 App for the Medical Countermeasure (MCM) Allocation Framework, a modular tool for comparing ways to allocate
 scarce medical countermeasures and testing them in an epidemic simulation.
-Current case study: COVID-19 vaccines in six Nigerian states.
+Current case study: COVID-19 vaccines in six Nigerian states. Ghana and Kenya are planned next.
 
 **Research prototype, not for decisions.** Several inputs are still assumptions, and the app shows which.
 
