@@ -3,8 +3,8 @@ import axios from 'axios';
 
 // Set VITE_API_BASE to test against a different server
 export const API_BASE = import.meta.env.VITE_API_BASE || 'https://mcm-framework-api.vercel.app';
-// The live simulator. Its screen appears only when this is set
-export const SIM_BASE = (import.meta.env.VITE_SIM_BASE || '').replace(/\/$/, '');
+// The live simulator, hosted on Render. Set VITE_SIM_BASE to use another, or to an empty value to hide its screen
+export const SIM_BASE = (import.meta.env.VITE_SIM_BASE ?? 'https://mcm-live-simulation.onrender.com').replace(/\/$/, '');
 
 export const useApi = (path) => {
   const [state, setState] = useState({ data: null, error: null });

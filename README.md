@@ -14,7 +14,7 @@ Screens: How many doses, and where? · Run it live · Overview · Data behind th
 The app reads from https://mcm-framework-api.vercel.app. To use another server, set `VITE_API_BASE`, for example
 `VITE_API_BASE=http://localhost:8000 npm run dev`.
 
-To show the live simulation screen, set `VITE_SIM_BASE` to the address of the simulator. Without it, the screen is
-hidden.
+Live simulations run on https://mcm-live-simulation.onrender.com. Set `VITE_SIM_BASE` to use another address, or to an
+empty value to hide that screen.
 
 Server code: https://github.com/atere4ever/mcm-framework-api
