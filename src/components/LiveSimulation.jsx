@@ -16,7 +16,7 @@ const Bar = ({ label, value, max, best }) => (
 
 const LiveSimulation = () => {
   const [awake, setAwake] = useState('waking');
-  const [settings, setSettings] = useState({ doses: 1000000, protection: 77, spread: 'fitted', runs: 5 });
+  const [settings, setSettings] = useState({ doses: 1000000, protection: 77, spread: 'fitted', runs: 10 });
   const [job, setJob] = useState(null);
   const [used, setUsed] = useState(null);
   const [error, setError] = useState('');
@@ -133,7 +133,12 @@ const LiveSimulation = () => {
             <>
               <div className={`verdict ${clear && !busy ? '' : 'close'}`}>
                 <strong>{busy ? 'So far: ' : ''}{!clear ? 'No clear winner' : oneWins ? 'One dose each does better' : 'Two doses each does better'}</strong>
-                <span>{oneWins ? 'One dose' : 'Two doses'} each averted more deaths in {wins} of {r.runs} {r.runs === 1 ? 'run' : 'runs'}.</span>
+                <span>
+                  {clear
+                    ? `${oneWins ? 'One dose' : 'Two doses'} each averted more deaths in ${wins} of ${r.runs} runs.`
+                    : `One dose did better in ${r.one_dose_better_in} of ${r.runs} ${r.runs === 1 ? 'run' : 'runs'}, and two doses in ${r.runs - r.one_dose_better_in}.`}
+                  {!clear && !busy && used.runs < 20 && ' Choose more runs to continue from these.'}
+                </span>
               </div>
               <Bar label="One dose each" value={r.one} best={clear && oneWins}
                    max={Math.max(r.one.deaths_averted, r.two.deaths_averted, 1) * 1.05} />
@@ -146,7 +151,7 @@ const LiveSimulation = () => {
           )}
         </section>
       )}
-      <p className="on-dark">Live runs simulate 10,000 people, against 50,000 in the full study, so expect more variation.
+      <p className="on-dark">Live runs simulate 10,000 people, against 50,000 in the full study, so expect more variation. Ten runs usually take two to four minutes.
         Runs without vaccine are saved in advance. Repeating the same settings gives the same answer. “Clear” here means at least 8 in 10 runs agree.</p>
     </div>
   );
