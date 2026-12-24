@@ -548,3 +548,15 @@ td.none { color: #a93226; font-weight: 600; }
   table { font-size: 0.82rem; }
   th, td { padding: 0.5rem 0.3rem; }
 }
+
+/* Live simulation */
+.live-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem 2.5rem; margin-bottom: 1.5rem; }
+.live-controls fieldset { border: 0; }
+.live-controls legend { margin-bottom: 0.5rem; }
+.live-controls .choice { margin-bottom: 0.4rem; }
+.live-controls fieldset:disabled .choice { opacity: 0.6; cursor: not-allowed; }
+.assess-btn.run { background: #1e6a99; font-family: inherit; }
+.assess-btn.run:disabled { background: #6c7a86; }
+.note.error { color: #a93226; font-weight: 600; }
+.track.progress { margin: 0.6rem 0 1.5rem; }
+.track.progress > div { transition: width 0.4s; }
