@@ -5,10 +5,10 @@ import Status from './Status';
 const whole = (v) => { const n = Math.round(Math.abs(v)); return n === 0 ? '0%' : `${v > 0 ? '+' : '−'}${n}%`; };
 const kind = (r) => (r.low > 0 ? 'better' : r.high < 0 ? 'worse' : 'level');
 
-const Choices = ({ legend, options, value, onChange }) => (
-  <fieldset>
+const Choices = ({ legend, options, value, onChange, row }) => (
+  <fieldset className="choice-set">
     <legend>{legend}</legend>
-    <div className="choices">
+    <div className={row ? 'choices row' : 'choices'}>
       {options.map((o) => (
         <button key={o.id} type="button" aria-pressed={o.id === value} className={o.id === value ? 'choice active' : 'choice'}
                 onClick={() => onChange(o.id)}>{o.label}</button>
@@ -16,6 +16,70 @@ const Choices = ({ legend, options, value, onChange }) => (
     </div>
   </fieldset>
 );
+
+const LOW = -5;
+const HIGH = 40;
+const at = (v) => `${((v - LOW) / (HIGH - LOW)) * 100}%`;
+
+const FairShare = ({ fair, patterns }) => {
+  const [share, setShare] = useState(0.5);
+  const o = fair.options.find((x) => x.share === share);
+  const states = Object.keys(o.doses_sent);
+  const none = states.filter((s) => !o.doses_sent[s]).length;
+  const unclear = o.results.filter((r) => r.low <= 0).map((r) => patterns.find((p) => p.id === r.true).label);
+  const costs = o.results.map((r) => Math.round(r.cost));
+  const [least, most] = [Math.min(...costs), Math.max(...costs)];
+  const highest = Math.max(...fair.options.filter((x) => x.passes).map((x) => x.share));
+
+  return (
+    <section className="panel">
+      <h3>Can it be fair as well?</h3>
+      <p className="lead">Hedging has a cost: some states get nothing. This plan guarantees every state a share of the doses it
+        would get by population. The rest follow the average of the three patterns.</p>
+      <Choices legend="Guaranteed share" value={share} onChange={setShare} row
+               options={fair.options.map((x) => ({ id: x.share, label: x.share ? percent(x.share) : 'None' }))} />
+
+      <div className={`verdict ${o.passes ? '' : 'close'}`} aria-live="polite">
+        <strong>{o.passes ? 'Clear gain under all three patterns' : `No clear gain under the ${unclear.join(' or the ')}`}</strong>
+        <span>{share === 0 ? `${none} of 6 states get nothing.`
+          : `Every state gets some doses. The guarantee costs ${least === most ? least : `${least}% to ${most}`}% of the deaths averted without it.`}
+          {share === highest && ' This is the highest guarantee tested with a clear gain every time.'}</span>
+      </div>
+
+      <p className="grid-title">Extra deaths averted compared with sharing by population, by real pattern of spread</p>
+      {o.results.map((r) => (
+        <div className="test" key={r.true}>
+          <div className="test-label"><strong>{patterns.find((p) => p.id === r.true).label}: {whole(r.gain)}</strong>
+            <span>95% interval {whole(r.low)} to {whole(r.high)}</span></div>
+          <div className="axis" role="img" aria-label={`${whole(r.gain)}, 95% interval ${whole(r.low)} to ${whole(r.high)}`}>
+            <b style={{ left: at(0) }} />
+            <i style={{ left: at(r.low), width: `${((r.high - r.low) / (HIGH - LOW)) * 100}%` }} />
+            <span className="dot simulated" style={{ left: at(r.gain) }} />
+          </div>
+        </div>
+      ))}
+      <p className="note">The vertical line marks no difference.</p>
+
+      <h4>What each state receives</h4>
+      <div className="table-scroll" tabIndex="0" role="region" aria-label="What each state receives">
+        <table>
+          <thead><tr><th scope="col">State</th><th scope="col">Doses, this plan</th><th scope="col">Doses, by population</th>
+            <th scope="col">Over-65s covered, this plan</th></tr></thead>
+          <tbody>
+            {states.map((s) => (
+              <tr key={s}><th scope="row">{s}</th>
+                <td className={o.doses_sent[s] ? '' : 'none'}>{o.doses_sent[s] ? number(o.doses_sent[s]) : 'None'}</td>
+                <td>{number(fair.by_population.doses_sent[s])}</td>
+                <td>{percent(o.over65_covered[s])}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="note">A guarantee makes the plan fairer, not equal. Kano still gets the most, because it wastes few doses and
+        has the highest infection rate when the three patterns are averaged.</p>
+    </section>
+  );
+};
 
 const WrongMap = () => {
   const { data, error } = useApi('/api/robustness');
@@ -100,6 +164,8 @@ const WrongMap = () => {
         <p className="note">Extra deaths averted compared with sharing by population. Green is better, red is worse, and yellow
           means no clear difference. The two hedging plans are “Equal spread everywhere” and “Average of the three patterns”.</p>
       </section>
+
+      {data.fair && <FairShare fair={data.fair} patterns={patterns} />}
 
       <p className="on-dark">Saved results: {number(data.supply)} doses, one dose each, {data.runs} matched runs per plan. A first dose is
         assumed to give 77% of the protection of two. No survey covered all six states, so nearby states stand in for the missing ones.</p>

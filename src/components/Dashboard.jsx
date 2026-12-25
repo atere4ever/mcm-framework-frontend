@@ -51,8 +51,8 @@ const Dashboard = () => {
               whichever pattern of spread was tested. This assumes a first dose gives 77% of the protection of two.</li>
             <li>Choosing between states averts <strong>10% to 36% more deaths if you know where the virus is
               spreading</strong>, and up to 26% fewer if you are wrong.</li>
-            <li>Plans that hedge beat sharing by population every time, but
-              {' '}<strong>leave three of the six states with nothing</strong>.</li>
+            <li>Plans that hedge beat sharing by population every time, but can leave three of the six states with
+              nothing. <strong>Guaranteeing every state half its population share still gains 4% to 24%</strong>.</li>
             <li>These results test the method. They are not yet findings about Nigeria.</li>
           </ul>
         </div>

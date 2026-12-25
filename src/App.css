@@ -604,3 +604,9 @@ td.none { color: #a93226; font-weight: 600; }
   .app-main { padding-top: 1rem; }
   .dashboard h2, .country-assessment h2, .planner h2 { font-size: 1.35rem; }
 }
+
+/* Guaranteed share */
+.choice-set { border: 0; min-width: 0; }
+.choice-set legend { margin-bottom: 0.5rem; font-weight: 600; }
+.choices.row { flex-direction: row; flex-wrap: wrap; margin-bottom: 1.25rem; }
+.grid-title { font-weight: 600; margin-bottom: 0.75rem; line-height: 1.5; }
