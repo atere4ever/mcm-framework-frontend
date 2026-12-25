@@ -582,3 +582,25 @@ td.none { color: #a93226; font-weight: 600; }
 .grid td.worse { background: #f7d4cf; color: #7b1d13; }
 .grid td.level { background: #fdf0cd; color: #6b4e00; }
 .grid td.chosen { outline: 3px solid #1b2631; outline-offset: -3px; }
+
+/* Slim header: title bar, one row of tabs that stays in view, and an introduction on the first screen only */
+.app-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.6rem 1.5rem; box-shadow: none; text-align: left; }
+.app-header h1 { font-size: 1.25rem; margin: 0; }
+.api-status { margin: 0; padding: 0.2rem 0.75rem; font-size: 0.8rem; white-space: nowrap; }
+.app-nav { position: sticky; top: 0; z-index: 10; flex-wrap: nowrap; justify-content: safe center; gap: 0.25rem; padding: 0 1rem; background: white; overflow-x: auto; scrollbar-width: none; }
+.app-nav::-webkit-scrollbar { display: none; }
+.app-nav button, .app-nav button.active, .app-nav button:hover { flex: none; width: auto; max-width: none; padding: 0.75rem 0.8rem; border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: none; color: #2c3e50; font-size: 0.95rem; white-space: nowrap; transform: none; box-shadow: none; }
+.app-nav button:hover { background: #eef4f9; }
+.app-nav button.active { color: #1e6a99; border-bottom-color: #2574a9; }
+.app-nav button:focus-visible { outline-offset: -3px; }
+.intro { color: white; text-align: center; line-height: 1.5; max-width: 900px; margin: 0 auto; padding: 1rem 1.5rem 0; }
+.app-main { padding-top: 1.25rem; }
+.dashboard h2, .country-assessment h2, .planner h2 { font-size: 1.6rem; margin-bottom: 1rem; }
+@media (max-width: 768px) {
+  .app-nav { flex-direction: row; justify-content: flex-start; padding: 0 0.5rem; }
+  .app-header { padding: 0.5rem 1rem; }
+  .app-header h1 { font-size: 1.05rem; }
+  .intro { font-size: 0.9rem; padding: 0.75rem 1rem 0; }
+  .app-main { padding-top: 1rem; }
+  .dashboard h2, .country-assessment h2, .planner h2 { font-size: 1.35rem; }
+}
