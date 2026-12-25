@@ -14,8 +14,14 @@ const Bar = ({ label, value, max, best }) => (
   </div>
 );
 
+// When the simulator last answered. It sleeps after 15 idle minutes, so for 10 minutes it is taken as awake
+let answeredAt = 0;
+const recentlyAwake = () => Date.now() - answeredAt < 10 * 60 * 1000;
+
+const BUTTON = { checking: 'Checking simulator…', waking: 'Waking the simulator…', failed: 'Simulator unavailable' };
+
 const LiveSimulation = () => {
-  const [awake, setAwake] = useState('waking');
+  const [awake, setAwake] = useState(() => (recentlyAwake() ? 'ready' : 'checking'));
   const [settings, setSettings] = useState({ doses: 1000000, protection: 77, spread: 'fitted', runs: 10 });
   const [job, setJob] = useState(null);
   const [used, setUsed] = useState(null);
@@ -25,20 +31,26 @@ const LiveSimulation = () => {
   const set = (k) => (v) => setSettings((s) => ({ ...s, [k]: v }));
   const busy = job && ['queued', 'running'].includes(job.status);
 
-  // The free server sleeps when nobody is using it, so wake it as soon as this screen opens
+  // The free server sleeps when nobody is using it, so wake it as soon as this screen opens.
+  // Say it is waking only if it hasn't answered within 3 seconds.
   useEffect(() => {
+    let current = true;
     open.current = true;
+    const slow = recentlyAwake() ? null : setTimeout(() => setAwake('waking'), 3000);
     (async () => {
-      for (let i = 0; i < 30 && open.current; i += 1) {
+      for (let i = 0; i < 30 && current; i += 1) {
         try {
           await axios.get(`${SIM_BASE}/health`, { timeout: 60000 });
-          if (open.current) setAwake('ready');
+          clearTimeout(slow);
+          answeredAt = Date.now();
+          if (current) setAwake('ready');
           return;
         } catch { await wait(4000); }
       }
-      if (open.current) setAwake('failed');
+      clearTimeout(slow);
+      if (current) { answeredAt = 0; setAwake('failed'); }
     })();
-    return () => { open.current = false; };
+    return () => { current = false; open.current = false; clearTimeout(slow); };
   }, []);
 
   const run = async () => {
@@ -76,6 +88,7 @@ const LiveSimulation = () => {
     return s < 60 ? ', less than a minute left' : `, about ${Math.ceil(s / 60)} minutes left`;
   };
   const r = job?.result;
+  const perRun = job ? job.total / used.runs : 2;       // simulations in each paired run
   const oneWins = r && r.one.deaths_averted > r.two.deaths_averted;
   const wins = r && (oneWins ? r.one_dose_better_in : r.runs - r.one_dose_better_in);
   const clear = r && r.runs >= 5 && wins / r.runs >= 0.8;
@@ -104,17 +117,20 @@ const LiveSimulation = () => {
             ))}
           </fieldset>
           <fieldset disabled={busy}>
-            <legend>Number of runs (more is slower and more reliable)</legend>
+            <legend>Number of paired runs (more is slower and more reliable)</legend>
             {[5, 10, 20].map((n) => (
               <button key={n} type="button" aria-pressed={settings.runs === n}
                       className={settings.runs === n ? 'choice active' : 'choice'} onClick={() => set('runs')(n)}>{n}</button>
             ))}
+            <p className="hint">Each paired run is two simulations: one dose each, and two doses each.
+              {' '}{settings.runs} paired runs means {settings.runs * 2} simulations.</p>
           </fieldset>
         </div>
         <button type="button" className="assess-btn run" onClick={run} disabled={busy || awake !== 'ready'}>
-          {awake === 'waking' ? 'Waking the simulator…' : busy ? 'Running…' : 'Run simulation'}
+          {busy ? 'Running…' : BUTTON[awake] || 'Run simulation'}
         </button>
-        {awake === 'waking' && <p className="note" role="status">The simulator sleeps when nobody is using it. Waking it can take a minute or two.</p>}
+        {awake === 'waking' && <p className="note" role="status">The live simulator runs separately from the saved results and sleeps
+          when nobody is using it. Waking it can take a minute or two.</p>}
         {awake === 'failed' && <p className="note" role="alert">The simulator isn’t answering. Refresh the page to try again, or use the saved results on the first screen.</p>}
         {error && <p className="note error" role="alert">{error}</p>}
       </section>
@@ -125,13 +141,14 @@ const LiveSimulation = () => {
             <>
               <p>{job.status === 'queued'
                 ? (job.ahead > 0 ? `Waiting in line, position ${job.ahead}` : 'Starting…')
-                : `${job.done} of ${job.total} simulations done${timeLeft()}`}</p>
+                : `${Math.floor(job.done / perRun)} of ${used.runs} paired runs done (${job.done} of ${job.total} simulations)${timeLeft()}`}</p>
               <div className="track progress"><div style={{ width: `${(job.done / job.total) * 100}%` }} /></div>
             </>
           )}
           {r && (
             <>
-              <div className={`verdict ${clear && !busy ? '' : 'close'}`}>
+              <div className={`verdict ${busy ? 'interim' : clear ? '' : 'close'}`}>
+                {busy && <span className="badge">Interim: still running</span>}
                 <strong>{busy ? 'So far: ' : ''}{!clear ? 'No clear winner' : oneWins ? 'One dose each does better' : 'Two doses each does better'}</strong>
                 <span>
                   {clear
@@ -140,11 +157,11 @@ const LiveSimulation = () => {
                   {!clear && !busy && used.runs < 20 && ' Choose more runs to continue from these.'}
                 </span>
               </div>
-              <Bar label="One dose each" value={r.one} best={clear && oneWins}
+              <Bar label="One dose each" value={r.one} best={!busy && clear && oneWins}
                    max={Math.max(r.one.deaths_averted, r.two.deaths_averted, 1) * 1.05} />
-              <Bar label="Two doses each" value={r.two} best={clear && !oneWins}
+              <Bar label="Two doses each" value={r.two} best={!busy && clear && !oneWins}
                    max={Math.max(r.one.deaths_averted, r.two.deaths_averted, 1) * 1.05} />
-              <p className="note">Averages for {million(used.doses)} doses, first-dose protection of {used.protection}%
+              <p className="note">{busy ? 'Interim averages' : 'Averages'} for {million(used.doses)} doses, first-dose protection of {used.protection}%
                 {' '}and {used.spread === 'fitted' ? 'spread as in 2020' : `${used.spread} spread than in 2020`}. Without vaccine, this model gives about
                 {' '}{number(r.deaths_without_vaccine)} deaths in the six states over seven months.</p>
             </>

@@ -8,6 +8,8 @@ Current case study: COVID-19 vaccines in six Nigerian states. Ghana and Kenya ar
 
 Screens: How many doses, and where? · What if the map is wrong? · Run it live · Overview · Data behind the model · Wastage by state
 
+Each screen has its own link: `#planner`, `#map`, `#live`, `#dashboard`, `#assessment` and `#wastage`.
+
     npm install
     npm run dev
 

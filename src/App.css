@@ -610,3 +610,13 @@ td.none { color: #a93226; font-weight: 600; }
 .choice-set legend { margin-bottom: 0.5rem; font-weight: 600; }
 .choices.row { flex-direction: row; flex-wrap: wrap; margin-bottom: 1.25rem; }
 .grid-title { font-weight: 600; margin-bottom: 0.75rem; line-height: 1.5; }
+
+/* Live simulation: interim results */
+.hint { font-size: 0.9rem; line-height: 1.5; color: #55626f; margin-top: 0.4rem; }
+.verdict.interim { background: #eef2f5; border-left-style: dashed; border-color: #6c7a86; }
+.verdict .badge { display: inline-block; background: #44525e; color: white; font-size: 0.8rem; font-weight: 600; padding: 0.15rem 0.6rem; border-radius: 10px; margin-bottom: 0.4rem; }
+@media (max-width: 480px) {
+  .app-header { gap: 0.6rem; padding: 0.5rem 0.9rem; }
+  .app-header h1 { font-size: 0.92rem; }
+  .api-status { font-size: 0.7rem; padding: 0.2rem 0.55rem; }
+}
