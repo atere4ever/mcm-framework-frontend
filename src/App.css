@@ -566,3 +566,19 @@ td.none { color: #a93226; font-weight: 600; }
 
 .note + .section-title { margin-top: 2.25rem; }
 .note a { color: #1f6f96; }
+
+/* What if the map is wrong? */
+.map-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem 2.5rem; }
+.map-controls fieldset { border: 0; min-width: 0; }
+.map-controls legend { margin-bottom: 0.5rem; font-weight: 600; }
+.choices { display: flex; flex-direction: column; gap: 0.5rem; }
+.choices .choice { margin: 0; text-align: left; }
+.note.about { margin: 1rem 0 1.25rem; }
+.verdict.worse { background: #fbe6e3; border-color: #b03a2e; }
+.grid td { text-align: center; font-weight: 600; border: 2px solid white; }
+.grid thead th { text-align: center; }
+.grid th:first-child { text-align: left; }
+.grid td.better { background: #d5ecdf; color: #14532d; }
+.grid td.worse { background: #f7d4cf; color: #7b1d13; }
+.grid td.level { background: #fdf0cd; color: #6b4e00; }
+.grid td.chosen { outline: 3px solid #1b2631; outline-offset: -3px; }

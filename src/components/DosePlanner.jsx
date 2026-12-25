@@ -72,7 +72,7 @@ const LIMIT = 12;
 const at = (v) => `${((v + LIMIT) / (2 * LIMIT)) * 100}%`;
 const signed = (v) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v)}%`;
 
-const Where = ({ tests, plans }) => {
+const Where = ({ tests, plans, goTo }) => {
   const [supply, setSupply] = useState(3000000);
   const supplies = [...new Set(plans.map((p) => p.supply))];
   const shown = plans.filter((p) => p.supply === supply);
@@ -81,8 +81,14 @@ const Where = ({ tests, plans }) => {
   return (
     <section className="panel">
       <h3>2. Where should they go?</h3>
-      <p className="lead">An optimiser chose which states get doses. <strong>The epidemic simulation found
-        no clear gain in any of these tests.</strong></p>
+      <p className="lead">It depends on how well you know where the virus is spreading. At 1 million doses, choosing
+        between states averted <strong>10% to 36% more deaths</strong> when the plan had the right map, and
+        {' '}<strong>up to 26% fewer</strong> when it had the wrong one.</p>
+      <button type="button" className="choice" onClick={() => goTo('map')}>Try it: what if the map is wrong?</button>
+
+      <h4>If every state were the same</h4>
+      <p className="lead">These earlier tests gave all six states the same ages, household size and spread. The
+        simulation then found no clear gain from choosing between them.</p>
       <div className="legend">
         <span><span className="dot predicted" /> Optimiser’s prediction</span>
         <span><span className="dot simulated" /> Simulation, with 95% interval</span>
@@ -104,7 +110,7 @@ const Where = ({ tests, plans }) => {
       <p className="note">The optimiser counts only the people it protects directly. The simulation also counts
         infections prevented by reaching more people, which probably explains the gap.</p>
 
-      <h4>Doses sent to each state</h4>
+      <h4>Doses sent to each state in these tests</h4>
       <div className="planner-controls">
         <fieldset>
           <legend>Doses available nationally</legend>
@@ -132,7 +138,7 @@ const Where = ({ tests, plans }) => {
   );
 };
 
-const DosePlanner = () => {
+const DosePlanner = ({ goTo }) => {
   const { data, error } = useApi('/api/scenarios');
   if (!data) return <Status error={error} />;
   return (
@@ -140,7 +146,7 @@ const DosePlanner = () => {
       <h2>How many doses, and where?</h2>
       {data.update && <p className="update" role="status"><strong>Being updated.</strong> {data.update}</p>}
       <HowMany scenarios={data.first_dose} />
-      <Where tests={data.optimiser_tests} plans={data.plans} />
+      <Where tests={data.optimiser_tests} plans={data.plans} goTo={goTo} />
       <p className="on-dark">Saved results from the Covasim model, 60 matched runs per plan. The two parts come from
         separate experiments, so compare plans within a part, not between them.</p>
     </div>

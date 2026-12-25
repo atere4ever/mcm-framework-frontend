@@ -3,12 +3,14 @@ import Dashboard from './components/Dashboard';
 import DosePlanner from './components/DosePlanner';
 import CountryAssessment from './components/CountryAssessment';
 import LiveSimulation from './components/LiveSimulation';
+import WrongMap from './components/WrongMap';
 import Wastage from './components/Wastage';
 import { SIM_BASE, useApi } from './api';
 import './App.css';
 
 const VIEWS = [
   ['planner', '💉 How many doses, and where?', DosePlanner],
+  ['map', '🗺️ What if the map is wrong?', WrongMap],
   ...(SIM_BASE ? [['live', '▶️ Run it live', LiveSimulation]] : []),
   ['dashboard', '📊 Overview', Dashboard],
   ['assessment', '🎯 Data behind the model', CountryAssessment],
@@ -38,7 +40,7 @@ function App() {
         ))}
       </nav>
 
-      <main className="app-main"><View /></main>
+      <main className="app-main"><View goTo={(id) => { setView(id); window.scrollTo(0, 0); }} /></main>
 
       <footer className="app-footer">
         <p><strong>Research prototype, not for decisions.</strong> Several inputs are estimates or stand-ins.</p>
