@@ -82,12 +82,12 @@ const Where = ({ tests, plans, goTo }) => {
     <section className="panel">
       <h3>2. Where should they go?</h3>
       <p className="lead">It depends on how well you know where the virus is spreading. At 1 million doses, choosing
-        between states averted <strong>10% to 36% more deaths</strong> when the plan had the right map, and
-        {' '}<strong>up to 26% fewer</strong> when it had the wrong one.</p>
+        between states averted <strong>15% to 36% more deaths</strong> when the plan had the right map, and
+        {' '}<strong>up to 32% fewer</strong> when it had the wrong one.</p>
       <button type="button" className="choice" onClick={() => goTo('map')}>Try it: what if the map is wrong?</button>
 
       <h4>If every state were the same</h4>
-      <p className="lead">These earlier tests gave all six states the same ages, household size and spread. The
+      <p className="lead">These earlier tests gave all eight states the same ages, household size and spread. The
         simulation then found no clear gain from choosing between them.</p>
       <div className="legend">
         <span><span className="dot predicted" /> Optimiser’s prediction</span>
@@ -133,7 +133,7 @@ const Where = ({ tests, plans, goTo }) => {
         </table>
       </div>
       <p className="note">Doses are rounded to the nearest thousand and include expected wastage. 5% is held in
-        reserve. {supply === 3000000 && '“State by state” gives over-65s two doses in Kano and Kaduna, and mostly one elsewhere.'}</p>
+        reserve. {supply === 3000000 && '“State by state” gives over-65s two doses in Kaduna and Imo, a mix in Kano, and one elsewhere.'}</p>
     </section>
   );
 };

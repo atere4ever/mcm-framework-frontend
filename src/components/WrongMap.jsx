@@ -23,13 +23,21 @@ const at = (v) => `${((v - LOW) / (HIGH - LOW)) * 100}%`;
 
 const FairShare = ({ fair, patterns }) => {
   const [share, setShare] = useState(0.5);
-  const o = fair.options.find((x) => x.share === share);
+  const [wastage, setWastage] = useState('uncertain');
+  const unsure = wastage === 'uncertain';
+  const options = fair.options.filter((x) => !unsure || x.uncertain);
+  const chosen = options.find((x) => x.share === share);
+  const free = options.find((x) => x.share === 0);
+  const o = unsure ? { ...chosen, ...chosen.uncertain } : chosen;
   const states = Object.keys(o.doses_sent);
   const none = states.filter((s) => !o.doses_sent[s]).length;
   const unclear = o.results.filter((r) => r.low <= 0).map((r) => patterns.find((p) => p.id === r.true).label);
-  const costs = o.results.map((r) => Math.round(r.cost));
+  const costs = o.results.map((r) => (unsure
+    ? Math.round(100 * (1 - r.averted / free.uncertain.results.find((x) => x.true === r.true).averted)) : Math.round(r.cost)));
   const [least, most] = [Math.min(...costs), Math.max(...costs)];
-  const highest = Math.max(...fair.options.filter((x) => x.passes).map((x) => x.share));
+  const highest = Math.max(...options.filter((x) => (unsure ? x.uncertain.passes : x.passes)).map((x) => x.share));
+  const cost = most <= 0 ? 'no' : least <= 0 ? `up to ${most}%` : least === most ? `${most}%` : `${least}% to ${most}%`;
+  const wastageChange = (id) => { if (id === 'uncertain' && share === 0.75) setShare(0.5); setWastage(id); };
 
   return (
     <section className="panel">
@@ -37,12 +45,14 @@ const FairShare = ({ fair, patterns }) => {
       <p className="lead">Hedging has a cost: some states get nothing. This plan guarantees every state a share of the doses it
         would get by population. The rest follow the average of the three patterns.</p>
       <Choices legend="Guaranteed share" value={share} onChange={setShare} row
-               options={fair.options.map((x) => ({ id: x.share, label: x.share ? percent(x.share) : 'None' }))} />
+               options={options.map((x) => ({ id: x.share, label: x.share ? percent(x.share) : 'None' }))} />
+      <Choices legend="Wastage in each state" value={wastage} onChange={wastageChange} row
+               options={[{ id: 'uncertain', label: 'Uncertain' }, { id: 'known', label: 'Known exactly' }]} />
 
       <div className={`verdict ${o.passes ? '' : 'close'}`} aria-live="polite">
         <strong>{o.passes ? 'Clear gain under all three patterns' : `No clear gain under the ${unclear.join(' or the ')}`}</strong>
-        <span>{share === 0 ? `${none} of 6 states get nothing.`
-          : `Every state gets some doses. The guarantee costs ${least === most ? least : `${least}% to ${most}`}% of the deaths averted without it.`}
+        <span>{share === 0 ? `${none} of ${states.length} states get nothing.`
+          : `Every state gets some doses. The guarantee costs ${cost} ${most <= 0 ? 'deaths averted.' : 'of the deaths averted without it.'}`}
           {share === highest && ' This is the highest guarantee tested with a clear gain every time.'}</span>
       </div>
 
@@ -58,7 +68,9 @@ const FairShare = ({ fair, patterns }) => {
           </div>
         </div>
       ))}
-      <p className="note">The vertical line marks no difference.</p>
+      <p className="note">The vertical line marks no difference. {unsure && 'Plans are built on average wastage, and true wastage varies within its measured range. A 75% guarantee was tested only with wastage known exactly.'}</p>
+      <p className="note"><strong>This result may depend on one state, Imo.</strong> With only the first six states, the 50% guarantee showed
+        no clear gain once wastage was uncertain. <a href="#progress">See progress</a></p>
 
       <h4>What each state receives</h4>
       <div className="table-scroll" tabIndex="0" role="region" aria-label="What each state receives">
@@ -75,8 +87,8 @@ const FairShare = ({ fair, patterns }) => {
           </tbody>
         </table>
       </div>
-      <p className="note">A guarantee makes the plan fairer, not equal. Kano still gets the most, because it wastes few doses and
-        has the highest infection rate when the three patterns are averaged.</p>
+      <p className="note">A guarantee makes the plan fairer, not equal. Kano gets the most in every version shown here. It has the
+        highest infection rate when the three patterns are averaged, and the largest population.</p>
     </section>
   );
 };
@@ -136,7 +148,7 @@ const WrongMap = () => {
             </tbody>
           </table>
         </div>
-        <p className="note"><strong>{none.length} of 6 states get nothing under this plan.</strong> Sharing by population
+        <p className="note"><strong>{none.length} of {Object.keys(plan.doses_sent).length} states get nothing under this plan.</strong> Sharing by population
           gives every state some doses.</p>
       </section>
 
@@ -168,7 +180,7 @@ const WrongMap = () => {
       {data.fair && <FairShare fair={data.fair} patterns={patterns} />}
 
       <p className="on-dark">Saved results: {number(data.supply)} doses, one dose each, {data.runs} matched runs per plan. A first dose is
-        assumed to give 77% of the protection of two. No survey covered all six states, so nearby states stand in for the missing ones.</p>
+        assumed to give 77% of the protection of two. No survey covered all eight states, so nearby states stand in for the missing ones.</p>
     </div>
   );
 };

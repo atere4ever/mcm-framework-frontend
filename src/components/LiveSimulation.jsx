@@ -163,7 +163,7 @@ const LiveSimulation = () => {
                    max={Math.max(r.one.deaths_averted, r.two.deaths_averted, 1) * 1.05} />
               <p className="note">{busy ? 'Interim averages' : 'Averages'} for {million(used.doses)} doses, first-dose protection of {used.protection}%
                 {' '}and {used.spread === 'fitted' ? 'spread as in 2020' : `${used.spread} spread than in 2020`}. Without vaccine, this model gives about
-                {' '}{number(r.deaths_without_vaccine)} deaths in the six states over seven months.</p>
+                {' '}{number(r.deaths_without_vaccine)} deaths in the eight states over seven months.</p>
             </>
           )}
         </section>

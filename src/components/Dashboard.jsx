@@ -47,12 +47,13 @@ const Dashboard = () => {
         <div className="framework-insights">
           <h4>What the case study shows so far</h4>
           <ul>
-            <li>With 1 million doses, <strong>one dose each averts about 60% more deaths</strong> than two doses each,
+            <li>With 1 million doses, <strong>one dose each averts about 58% more deaths</strong> than two doses each,
               whichever pattern of spread was tested. This assumes a first dose gives 77% of the protection of two.</li>
-            <li>Choosing between states averts <strong>10% to 36% more deaths if you know where the virus is
-              spreading</strong>, and up to 26% fewer if you are wrong.</li>
-            <li>Plans that hedge beat sharing by population every time, but can leave three of the six states with
-              nothing. <strong>Guaranteeing every state half its population share still gains 4% to 24%</strong>.</li>
+            <li>Choosing between states averts <strong>15% to 36% more deaths if you know where the virus is
+              spreading</strong>, and up to 32% fewer if you are wrong.</li>
+            <li>Plans that hedge beat sharing by population every time, but can leave five of the eight states with
+              nothing. <strong>Guaranteeing every state half its population share still gains 7% to 14%</strong> when wastage
+              is uncertain. That result <a href="#progress">may depend on one state, Imo</a>.</li>
             <li>These results test the method. They are not yet findings about Nigeria.</li>
           </ul>
         </div>

@@ -4,6 +4,7 @@ import DosePlanner from './components/DosePlanner';
 import CountryAssessment from './components/CountryAssessment';
 import LiveSimulation from './components/LiveSimulation';
 import WrongMap from './components/WrongMap';
+import Progress from './components/Progress';
 import Wastage from './components/Wastage';
 import { SIM_BASE, useApi } from './api';
 import './App.css';
@@ -13,6 +14,7 @@ const VIEWS = [
   ['map', '🗺️ What if the map is wrong?', WrongMap],
   ...(SIM_BASE ? [['live', '▶️ Run it live', LiveSimulation]] : []),
   ['dashboard', '📊 Overview', Dashboard],
+  ['progress', '🧪 Progress', Progress],
   ['assessment', '🎯 Data behind the model', CountryAssessment],
   ['wastage', '📦 Wastage by state', Wastage],
 ];
@@ -57,6 +59,9 @@ function App() {
                   onClick={() => open(id)}>{label}</button>
         ))}
       </nav>
+
+      <p className="working"><strong>Working results, not peer reviewed.</strong> Updated 26 December 2026.{' '}
+        {view !== 'progress' && <a href="#progress">What’s changed and what’s next</a>}</p>
 
       {view === 'planner' && (
         <p className="intro">Compare ways to allocate scarce medical countermeasures, tested in an epidemic simulation.
